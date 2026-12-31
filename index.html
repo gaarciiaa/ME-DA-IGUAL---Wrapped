@@ -419,6 +419,17 @@
       object-fit: cover;
       z-index: 2;
     }
+    /* 👇 PEGA AQUÍ EL BLOQUE NUEVO 👇 */
+    .feature-media-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 520px) {
+      .feature-media-stack {
+        grid-template-columns: 1fr;
+      }
+    }
     .feature-text {
       display: flex;
       flex-direction: column;
@@ -724,15 +735,23 @@
   </section>
 
   <!-- BLOQUE FEATURE: VOLVIENDO DE FIESTA (ESTILO MEDUSA 2026) -->
+  <!-- BLOQUE FEATURE: VOLVIENDO DE FIESTA (VÍDEO + FOTO) -->
   <section class="feature-moment" id="fiesta">
     <div class="feature-bg">
-      <video src="media/navas_chispa.mp4" autoplay loop muted playsinline onerror="this.remove()"></video>
+      <video src="media/video_chispa.mp4" autoplay loop muted playsinline onerror="this.remove()"></video>
     </div>
     <div class="feature-grid reveal">
-      <div class="feature-media">
-        <strong style="color:#fff;">VIDEO / NAVAS &amp; CHISPA</strong>
-        <span>Añade tu vídeo en: media/navas_chispa.mp4</span>
-        <video src="media/navas_chispa.mp4" autoplay loop muted playsinline onerror="this.remove()"></video>
+      <div class="feature-media-stack">
+        <div class="feature-media">
+          <strong style="color:#fff;">VIDEO / CHISPA</strong>
+          <span>media/video_chispa.mp4</span>
+          <video src="media/video_chispa.mp4" autoplay loop muted playsinline onerror="this.remove()"></video>
+        </div>
+        <div class="feature-media">
+          <strong style="color:#fff;">FOTO / NAVAS &amp; CHISPA</strong>
+          <span>media/navas_chispa.jpg</span>
+          <img src="media/navas_chispa.jpg" alt="Navas en la cama de Chispa" onerror="this.remove()" />
+        </div>
       </div>
       <div class="feature-text">
         <span class="feature-date">12–13.09.26 · MOMENTO ESTELAR</span>
