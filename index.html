@@ -170,6 +170,21 @@
       background: #fff;
       color: #000;
     }
+    .disclaimer-box {
+      margin-top: 10px;
+      max-width: 460px;
+      font-family: 'Space Mono', monospace;
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.72);
+      border: 1px dashed rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .disclaimer-box strong {
+      color: var(--blue);
+    }
 
     /* ========== CINTAS INFINITAS (MARQUEE) ========== */
     .marquee-wrap {
@@ -551,6 +566,80 @@
       opacity: 1;
       transform: translateY(0);
     }
+    /* ========== SECRETO / EASTER EGG ========== */
+    .secret-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .secret-overlay.open {
+      display: flex;
+      animation: secretFade 0.35s ease;
+    }
+    @keyframes secretFade {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .secret-card {
+      position: relative;
+      max-width: 560px;
+      width: 100%;
+      max-height: 85dvh;
+      overflow-y: auto;
+      background: #0a0a0a;
+      border: 2px solid var(--blue);
+      padding: 28px 24px 24px;
+      text-align: left;
+      box-shadow: 0 24px 80px rgba(0, 102, 255, 0.25);
+    }
+    .secret-kicker {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .secret-card h3 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(26px, 7vw, 34px);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .secret-card p {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 12px;
+    }
+    .secret-sign {
+      font-weight: 800;
+      color: #fff;
+      margin-top: 14px;
+    }
+    .secret-close {
+      margin-top: 14px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -579,6 +668,9 @@
         <span><strong>~5.170</strong> MENSAJES</span>
         <span><strong>114</strong> DÍAS</span>
         <span><strong>6</strong> PERSONAJES</span>
+      </div>
+      <div class="disclaimer-box">
+        <strong>AVISO:</strong> El creador de esto (yo, Nachito) no se hace responsable de absolutamente nada de lo que pone aquí. Todo el texto ha sido generado 100% por la IA leyendo vuestros propios mensajes. Si alguien se ofende, que reclame al algoritmo.
       </div>
       <a href="#reparto" class="btn-pill">Bajar al archivo</a>
     </div>
@@ -888,7 +980,22 @@
       ME DA IGUAL © 2026. ADVERTENCIA: Esta experiencia digital puede provocar ganas repentinas de pedir un resumen, mandar un podcast de 2 minutos o discutir si ir al Albero o a Patiño.
     </div>
   </footer>
-
+  <!-- SECRETO DESBLOQUEABLE (20 CLICS EN CONFETI) -->
+  <div class="secret-overlay" id="secretOverlay">
+    <div class="secret-card">
+      <span class="secret-kicker">LOGRO DESBLOQUEADO · 20 CLICS</span>
+      <h3>Muchas gracias!</h3>
+      <p>Por último, un poco de texto libre de IA (lo siento, nunca fui un gran escritor, pero lo intentaré)</p>
+      <p>Feliz año a todos aquellos que me han hecho pasar un gran año:</p>
+      <p>Feliz año Nekane, ojala el siguiente estés mas por tu casa (Oreo y Chloe lo agradecerán), y, por supuesto, que te suban de puesto en el Zara :) (quien la sigue la consigue)</p>
+      <p>Feliz año Navas, ojala el siguiente conduzcas más y esta vez, para siempre; a parte de encontrar a alguien que te encaje para ser el "amor de tu vida" :)</p>
+      <p>Feliz año Sara, ojala el siguiente ninguna clienta te ponga pegas por ninguna uña (hay que ser cabrona), y consigas todo lo que te propongas (enfermería? jaja)</p>
+      <p>Feliz año Hector, ojala el siguiente tengas mas tiempo a parte de trabajar :( aunque menudo dineral tendrás ahorrado cabron JAJA. (Y consigas entrar a 42 jeje)</p>
+      <p>Feliz año a Hugo, que a pesar de estar con Noelia, se interesó por salir con nosotros de fiesta en fin de año. Así Si. Y que se te recupere el dedo jeje.</p>
+      <p class="secret-sign">En fin, muchas gracias a todos. OS QUIERO MUCHO Y POR OTRO AÑO MÁS❤️</p>
+      <button class="secret-close" id="secretClose">Cerrar</button>
+    </div>
+  </div>
   <script>
     // Revelado suave al hacer scroll
     const observer = new IntersectionObserver((entries) => {
@@ -902,14 +1009,33 @@
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
     // Confeti final
+    // Confeti final + Secreto a los 20 clics
+    let confettiClicks = 0;
+    const secretOverlay = document.getElementById('secretOverlay');
+    const secretClose = document.getElementById('secretClose');
+
     document.getElementById('confettiBtn').addEventListener('click', () => {
-      if (typeof confetti !== 'function') return;
-      confetti({
-        particleCount: 90,
-        spread: 85,
-        origin: { y: 0.72 },
-        colors: ['#ffffff', '#000000', '#0066ff', '#64d2ff']
-      });
+      confettiClicks++;
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: confettiClicks === 20 ? 150 : 90,
+          spread: confettiClicks === 20 ? 110 : 85,
+          origin: { y: 0.72 },
+          colors: ['#ffffff', '#000000', '#0066ff', '#64d2ff']
+        });
+      }
+      if (confettiClicks === 20) {
+        secretOverlay.classList.add('open');
+        confettiClicks = 0;
+      }
+    });
+
+    secretClose.addEventListener('click', () => {
+      secretOverlay.classList.remove('open');
+    });
+
+    secretOverlay.addEventListener('click', (e) => {
+      if (e.target === secretOverlay) secretOverlay.classList.remove('open');
     });
   </script>
 </body>
