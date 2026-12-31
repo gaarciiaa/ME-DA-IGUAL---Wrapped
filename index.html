@@ -2,845 +2,896 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ME DA IGUAL — Wrapped 2026</title>
-
-  <!-- Google Fonts: Syne (títulos gruesos y llamativos) & Plus Jakarta Sans (legibilidad moderna) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ME DA IGUAL — WRAPPED 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Canvas Confetti CDN para el cierre festivo -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-
   <style>
     :root {
-      --bg-oled: #09090b;
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --text: #f5f5f5;
+      --muted: rgba(255, 255, 255, 0.58);
+      --blue: #0066ff;
+      --line: rgba(255, 255, 255, 0.14);
     }
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
     }
 
     body {
-      margin: 0;
-      padding: 0;
-      background-color: #050507;
-      color: #ffffff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========== HEADER MINIMALISTA ALVAMA ========== */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0) 100%);
+      pointer-events: none;
+    }
+    .top-nav {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      pointer-events: auto;
+    }
+    .top-nav::-webkit-scrollbar { display: none; }
+    .top-nav a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.75);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .top-nav a:hover { color: #fff; }
+    .scroll-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--blue);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      display: none;
+    }
+    @media (min-width: 640px) {
+      .scroll-tag { display: inline-block; }
+    }
+
+    /* ========== PORTADA NEGRA PURA ========== */
+    .hero {
+      position: relative;
       min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 72px 20px 48px;
+      overflow: hidden;
+      background: #000000;
+    }
+    .hero-outline {
+      position: absolute;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(110px, 28vw, 310px);
+      line-height: 0.85;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+      letter-spacing: -0.04em;
+      pointer-events: none;
+      white-space: nowrap;
+      user-select: none;
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    .hero h1 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(46px, 13vw, 112px);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .hero-sub {
+      font-size: clamp(14px, 3.8vw, 16px);
+      color: var(--muted);
+      max-width: 460px;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: rgba(255,255,255,0.85);
+    }
+    .hero-meta-row strong {
+      color: #fff;
+    }
+    .btn-pill {
+      margin-top: 12px;
+      display: inline-block;
+      text-decoration: none;
+      border: 1px solid #fff;
+      color: #fff;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 10px 24px;
+      border-radius: 99px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-pill:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    /* ========== CINTAS INFINITAS (MARQUEE) ========== */
+    .marquee-wrap {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      user-select: none;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .marquee-white {
+      background: #ffffff;
+      color: #000000;
+      padding: 9px 0;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .marquee-blue {
+      background: var(--blue);
+      color: #ffffff;
+      padding: 8px 0;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: marquee 26s linear infinite;
+    }
+    .marquee-blue .marquee-track {
+      animation-duration: 20s;
+      animation-direction: reverse;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ========== SECCIONES CON OUTLINE GIGANTE ========== */
+    .section-band {
+      position: relative;
+      padding: 96px 20px 64px;
+      max-width: 980px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .bg-word {
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(72px, 21vw, 220px);
+      line-height: 0.85;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.13);
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .sec-head {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 42px;
+    }
+    .sec-head .mono {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--blue);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .sec-head h2 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(32px, 8vw, 56px);
+      line-height: 0.96;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+    }
+
+    /* ========== LISTA ESTILO "FECHAS" PARA INTEGRANTES ========== */
+    .roster-item {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+    }
+    @media (min-width: 720px) {
+      .roster-item {
+        grid-template-columns: 240px 1fr;
+        gap: 36px;
+        align-items: start;
+      }
+    }
+    .roster-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #111;
+      border: 1px solid rgba(255,255,255,0.16);
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-
-    .font-display {
-      font-family: 'Syne', sans-serif;
-    }
-
-    /* Contenedor estilo Story 9:16 centrado en escritorio y pantalla completa en móvil */
-    .story-shell {
-      position: relative;
-      width: 100vw;
-      height: 100dvh;
-      background-color: var(--bg-oled);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    @media (min-width: 640px) {
-      .story-shell {
-        width: 410px;
-        height: min(92dvh, 790px);
-        border-radius: 28px;
-        box-shadow: 0 25px 80px -12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.12);
-      }
-    }
-
-    /* Animaciones de entrada de cada slide */
-    .slide {
+    .roster-photo img {
       position: absolute;
       inset: 0;
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(1.04) translateY(14px);
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .roster-fallback {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 54px;
+      color: rgba(255,255,255,0.22);
+      text-align: center;
+    }
+    .roster-fallback small {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .roster-info {
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding: 4.5rem 1.5rem 4.2rem 1.5rem;
-      overflow-y: auto;
-      scrollbar-width: none;
+      gap: 12px;
+    }
+    .roster-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .roster-top h3 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(28px, 6.5vw, 40px);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .roster-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--blue);
+    }
+    .roster-role {
+      font-family: 'Space Mono', monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.72);
+    }
+    .roster-info p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.65;
+    }
+    .roster-quote {
+      font-family: 'Space Mono', monospace;
+      font-size: 12.5px;
+      color: #fff;
+      padding: 12px 14px;
+      border-left: 2px solid var(--blue);
+      background: rgba(255,255,255,0.03);
     }
 
-    .slide::-webkit-scrollbar {
-      display: none;
-    }
-
-    .slide.active {
-      opacity: 1;
-      pointer-events: auto;
-      transform: scale(1) translateY(0);
-    }
-
-    /* Barras de progreso superiores */
-    .progress-track {
-      height: 3px;
-      background: rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
+    /* ========== BLOQUE FEATURE ESTILO "MEDUSA 2026" ========== */
+    .feature-moment {
+      position: relative;
+      width: 100%;
+      padding: 64px 20px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
       overflow: hidden;
-      flex: 1;
+      background: #050505;
     }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: #ffffff;
-      border-radius: 999px;
-      transition: width 0.08s linear;
-    }
-
-    /* Efecto cristal oscuro */
-    .glass-card {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-
-    /* Animación de barras de ranking */
-    .bar-fill {
-      width: 0%;
-      transition: width 1.1s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    /* Fondos degradados neón distintos por slide */
-    .bg-slide-0 {
-      background: radial-gradient(circle at 15% 15%, rgba(163, 230, 53, 0.38), transparent 48%),
-                  radial-gradient(circle at 85% 80%, rgba(232, 121, 249, 0.32), transparent 50%),
-                  #09090b;
-    }
-    .bg-slide-1 {
-      background: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.36), transparent 50%),
-                  radial-gradient(circle at 20% 85%, rgba(139, 92, 246, 0.32), transparent 50%),
-                  #09090b;
-    }
-    .bg-slide-2 {
-      background: radial-gradient(circle at 20% 20%, rgba(163, 230, 53, 0.32), transparent 48%),
-                  radial-gradient(circle at 85% 75%, rgba(34, 211, 238, 0.28), transparent 50%),
-                  #09090b;
-    }
-    .bg-slide-3 {
-      background: radial-gradient(circle at 85% 15%, rgba(249, 115, 22, 0.38), transparent 48%),
-                  radial-gradient(circle at 15% 85%, rgba(234, 179, 8, 0.22), transparent 50%),
-                  #09090b;
-    }
-    .bg-slide-4 {
-      background: radial-gradient(circle at 15% 20%, rgba(236, 72, 153, 0.38), transparent 50%),
-                  radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.34), transparent 50%),
-                  #09090b;
-    }
-    .bg-slide-5 {
-      background: radial-gradient(circle at 80% 20%, rgba(34, 211, 238, 0.34), transparent 50%),
-                  radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.34), transparent 50%),
-                  #09090b;
-    }
-    .bg-slide-6 {
-      background: radial-gradient(circle at 20% 15%, rgba(192, 132, 252, 0.36), transparent 48%),
-                  radial-gradient(circle at 80% 85%, rgba(244, 63, 94, 0.30), transparent 50%),
-                  #09090b;
-    }
-    .bg-slide-7 {
-      background: radial-gradient(circle at 15% 80%, rgba(16, 185, 129, 0.34), transparent 50%),
-                  radial-gradient(circle at 85% 20%, rgba(250, 204, 21, 0.28), transparent 48%),
-                  #09090b;
-    }
-    .bg-slide-8 {
-      background: radial-gradient(circle at 80% 15%, rgba(99, 102, 241, 0.38), transparent 50%),
-                  radial-gradient(circle at 20% 85%, rgba(236, 72, 153, 0.28), transparent 50%),
-                  #09090b;
-    }
-    .bg-slide-9 {
-      background: radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.35), transparent 50%),
-                  radial-gradient(circle at 80% 80%, rgba(163, 230, 53, 0.26), transparent 50%),
-                  #09090b;
-    }
-    .bg-slide-10 {
-      background: radial-gradient(circle at 50% 15%, rgba(163, 230, 53, 0.36), transparent 45%),
-                  radial-gradient(circle at 20% 80%, rgba(236, 72, 153, 0.36), transparent 48%),
-                  radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.34), transparent 48%),
-                  #09090b;
-    }
-
-    /* Zonas táctiles invisibles para avanzar/retroceder */
-    .tap-zone {
+    .feature-bg {
       position: absolute;
-      top: 56px;
-      bottom: 64px;
-      z-index: 20;
+      inset: -20px;
+      background: #050505;
+      filter: blur(22px) brightness(0.32);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .feature-bg img,
+    .feature-bg video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .feature-grid {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (min-width: 760px) {
+      .feature-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 44px;
+      }
+    }
+    .feature-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #0e0e0e;
+      border: 1px solid rgba(255,255,255,0.2);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      gap: 6px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .feature-media video,
+    .feature-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+    }
+    .feature-text {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .feature-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--blue);
+      letter-spacing: 0.1em;
+    }
+    .feature-text h3 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(26px, 6.5vw, 40px);
+      line-height: 1.02;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+    .feature-text p {
+      font-size: 14.5px;
+      color: rgba(255,255,255,0.86);
+      line-height: 1.65;
+    }
+
+    /* ========== TABLA ESTILO "FECHAS" PARA CRÓNICAS Y DATOS ========== */
+    .dates-list {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+    }
+    .date-row {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 16px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+    .date-col {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 20px;
+      line-height: 1;
+      color: #fff;
+    }
+    .date-col span {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--blue);
+      margin-top: 4px;
+      font-weight: 700;
+    }
+    .row-body h4 {
+      font-weight: 800;
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+    .row-body p {
+      font-size: 14.5px;
+      color: rgba(255,255,255,0.84);
+      line-height: 1.6;
+    }
+
+    /* ========== BLOQUE AZUL FINAL ALVAMA ========== */
+    .blue-footer {
+      background: var(--blue);
+      color: #ffffff;
+      padding: 72px 20px 64px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .blue-footer h2 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(36px, 10vw, 68px);
+      line-height: 0.94;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+    }
+    .blue-footer p {
+      max-width: 480px;
+      font-size: 14.5px;
+      color: rgba(255,255,255,0.92);
+    }
+    .footer-btn {
+      margin-top: 8px;
+      background: #000;
+      color: #fff;
+      border: 1px solid #000;
+      padding: 13px 28px;
+      border-radius: 99px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
       cursor: pointer;
     }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+    .legal-note {
+      margin-top: 24px;
+      max-width: 520px;
+      font-family: 'Space Mono', monospace;
+      font-size: 9.5px;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.72);
     }
-    .animate-float {
-      animation: floatSlow 3.4s ease-in-out infinite;
-    }
 
-    /* Animación de etiqueta "badge" */
-    .badge-glow {
-      box-shadow: 0 0 20px rgba(255, 255, 255, 0.14);
+    /* ========== ANIMACIÓN DE REVELADO AL BAJAR ========== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
 <body>
-  <main class="story-shell" id="app" aria-label="ME DA IGUAL Wrapped 2026">
 
-    <!-- Cabecera fija con barras de progreso y botón pausa -->
-    <header class="absolute top-0 left-0 right-0 z-30 px-4 pt-4 pb-2 bg-gradient-to-b from-black/70 to-transparent">
-      <div class="flex items-center gap-1.5" id="progressBars"></div>
-      <div class="flex items-center justify-between mt-3">
-        <div class="flex items-center gap-2">
-          <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-lime-400 via-cyan-400 to-fuchsia-500 flex items-center justify-center text-[11px] font-extrabold text-black">
-            MD
-          </div>
-          <div class="leading-tight">
-            <p class="text-[11px] font-bold tracking-wider uppercase text-white/95">ME DA IGUAL</p>
-            <p class="text-[10px] text-white/60">Wrapped 2026</p>
-          </div>
-        </div>
-        <button
-          id="pauseBtn"
-          type="button"
-          class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-white/90 border border-white/15 backdrop-blur-md transition"
-          aria-label="Pausar o reanudar"
-        >
-          Pausa
-        </button>
+  <!-- BARRA SUPERIOR -->
+  <header class="top-bar">
+    <nav class="top-nav">
+      <a href="#reparto">Reparto</a>
+      <a href="#fiesta">La Noche</a>
+      <a href="#cronicas">Crónicas</a>
+      <a href="#datos">Datos</a>
+    </nav>
+    <span class="scroll-tag">SCROLL ↓</span>
+  </header>
+
+  <!-- PORTADA -->
+  <section class="hero">
+    <div class="hero-outline">2026</div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">08.09.2026 — 31.12.2026 · ARCHIVO OFICIAL</span>
+      <h1>ME DA<br/>IGUAL</h1>
+      <p class="hero-sub">
+        Crónica completa del grupo antes de las uvas. Sin adornos, sin resúmenes y con todos los archivos desclasificados.
+      </p>
+      <div class="hero-meta-row">
+        <span><strong>~5.170</strong> MENSAJES</span>
+        <span><strong>114</strong> DÍAS</span>
+        <span><strong>6</strong> PERSONAJES</span>
       </div>
-    </header>
+      <a href="#reparto" class="btn-pill">Bajar al archivo</a>
+    </div>
+  </section>
 
-    <!-- Zonas táctiles estilo Instagram Stories -->
-    <div class="tap-zone left-0 w-[30%]" id="tapPrev" title="Anterior"></div>
-    <div class="tap-zone right-0 w-[70%]" id="tapNext" title="Siguiente"></div>
+  <!-- CINTAS INFINITAS -->
+  <div class="marquee-wrap marquee-white">
+    <div class="marquee-track">
+      ME DA IGUAL WRAPPED 2026 &nbsp;↗&nbsp; ~5.170 MENSAJES &nbsp;↗&nbsp; 8 SEPT — 31 DIC &nbsp;↗&nbsp; EL NIÑO &nbsp;↗&nbsp; CALZADA &nbsp;↗&nbsp; ME DA IGUAL WRAPPED 2026 &nbsp;↗&nbsp; ~5.170 MENSAJES &nbsp;↗&nbsp; 8 SEPT — 31 DIC &nbsp;↗&nbsp; EL NIÑO &nbsp;↗&nbsp; CALZADA &nbsp;↗&nbsp;
+    </div>
+  </div>
+  <div class="marquee-wrap marquee-blue">
+    <div class="marquee-track">
+      YA DISPONIBLE &nbsp;·&nbsp; NO VUELVO A BEBER &nbsp;·&nbsp; ¿RESUMEN? &nbsp;·&nbsp; SALIDA-GATE &nbsp;·&nbsp; 22:30 SALGO &nbsp;·&nbsp; YA DISPONIBLE &nbsp;·&nbsp; NO VUELVO A BEBER &nbsp;·&nbsp; ¿RESUMEN? &nbsp;·&nbsp; SALIDA-GATE &nbsp;·&nbsp; 22:30 SALGO &nbsp;·&nbsp;
+    </div>
+  </div>
 
-    <!-- ================= SLIDES ================= -->
+  <!-- ACTO 1: EL REPARTO -->
+  <section class="section-band" id="reparto">
+    <div class="bg-word">REPARTO</div>
+    <div class="sec-head reveal">
+      <span class="mono">01 / LOS PROTAGONISTAS</span>
+      <h2>El Reparto<br/>de Temporada</h2>
+    </div>
 
-    <!-- SLIDE 1: PORTADA -->
-    <section class="slide bg-slide-0 active" data-slide="0">
-      <div class="flex flex-col items-start gap-5 z-10">
-        <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-lime-400 text-black badge-glow">
-          Edición Fin de Año
-        </span>
-
-        <div>
-          <h1 class="font-display text-5xl sm:text-[52px] font-extrabold leading-[0.95] tracking-tight">
-            ME DA<br />
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-300 via-cyan-300 to-fuchsia-400">IGUAL</span>
-          </h1>
-          <p class="font-display text-xl font-bold text-white/90 mt-2 tracking-wide">
-            WRAPPED 2026
-          </p>
+    <!-- NAVASS -->
+    <article class="roster-item reveal">
+      <div class="roster-photo">
+        <div class="roster-fallback">NV<small>media/navas.jpg</small></div>
+        <img src="media/navas.jpg" alt="Navass" onerror="this.remove()" />
+      </div>
+      <div class="roster-info">
+        <div class="roster-top">
+          <h3>Navass</h3>
+          <span class="roster-num">01 / 06</span>
         </div>
-
-        <p class="text-sm text-white/75 font-medium">
-          Del 8 de septiembre al 27 de diciembre
+        <div class="roster-role">El del Comunicado Oficial · Decathlon · Daga VCT</div>
+        <p>
+          El motor oficial del caos de 2026. Siempre tiene una trama abierta: el golpe inexplicable con el coche aparcado ("girando, sin motivo") tras quitar el ojo turco, su contrato en Decathlon con 15 minutos de descanso en 7 horas, la fuga improvisada a Las Palmas, la defensa de su daga de la VCT y su lucha solitaria para que alguien vea la Champions con él.
         </p>
-
-        <div class="glass-card rounded-2xl p-4 w-full">
-          <p class="text-[11px] uppercase tracking-widest text-lime-300 font-bold mb-1">Dato fundador</p>
-          <p class="text-sm font-semibold text-white/95 leading-snug">
-            El grupo que empezó llamándose <span class="text-lime-300">"Los masones de tel aviv 🇮🇱"</span>
-          </p>
-        </div>
-
-        <button
-          type="button"
-          id="startBtn"
-          class="relative z-40 mt-2 w-full py-3.5 rounded-full bg-white text-black font-extrabold text-sm tracking-wide hover:bg-lime-300 active:scale-[0.98] transition shadow-lg"
-        >
-          Empezar Wrapped →
-        </button>
-      </div>
-    </section>
-
-    <!-- SLIDE 2: EN NÚMEROS -->
-    <section class="slide bg-slide-1" data-slide="1">
-      <div class="space-y-4">
-        <span class="text-xs font-bold uppercase tracking-widest text-sky-300">01 / En números</span>
-        <h2 class="font-display text-3xl font-extrabold leading-tight">
-          ~110 días de <span class="text-sky-300">caos</span> y planes a última hora
-        </h2>
-
-        <div class="grid grid-cols-2 gap-3 pt-1">
-          <div class="glass-card rounded-2xl p-4">
-            <p class="font-display text-3xl font-extrabold text-sky-300">4.880</p>
-            <p class="text-xs text-white/70 mt-1 font-medium">Mensajes enviados</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4">
-            <p class="font-display text-3xl font-extrabold text-violet-300">315</p>
-            <p class="text-xs text-white/70 mt-1 font-medium">Archivos multimedia</p>
-          </div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4 space-y-2">
-          <p class="text-xs uppercase tracking-wider text-white/60 font-bold">El núcleo duro (6)</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-orange-500/20 text-orange-300 border border-orange-400/30">Navass</span>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-pink-500/20 text-pink-300 border border-pink-400/30">nekanita</span>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">Nach</span>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-400/30">Saraa</span>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Hugo</span>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-yellow-500/20 text-yellow-300 border border-yellow-400/30">Héctor</span>
-          </div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
-          <div>
-            <p class="text-xs font-bold text-white/95">Predominan audios y stickers</p>
-            <p class="text-[11px] text-white/65 mt-0.5">Picos en tardes improvisadas y madrugadas de <strong class="text-sky-300">05:00 a 06:30</strong>.</p>
-          </div>
-          <div class="text-2xl animate-float">🎙️</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 3: RANKING DE PARTICIPACIÓN -->
-    <section class="slide bg-slide-2" data-slide="2">
-      <div class="space-y-4">
-        <span class="text-xs font-bold uppercase tracking-widest text-lime-300">02 / Ranking visual</span>
-        <h2 class="font-display text-3xl font-extrabold leading-tight">
-          ¿Quién sostuvo el <span class="text-lime-300">chat</span>?
-        </h2>
-        <p class="text-xs text-white/70">Participación aproximada entre septiembre y diciembre.</p>
-
-        <div class="space-y-3 pt-1" id="rankingContainer">
-          <!-- Barras rellenadas por JS al activar slide -->
-          <div>
-            <div class="flex justify-between text-xs font-bold mb-1">
-              <span>1. Navass</span>
-              <span class="text-orange-300">34%</span>
-            </div>
-            <div class="h-3 rounded-full bg-white/10 overflow-hidden">
-              <div class="bar-fill h-full rounded-full bg-gradient-to-r from-orange-400 to-amber-300" data-width="96%"></div>
-            </div>
-          </div>
-
-          <div>
-            <div class="flex justify-between text-xs font-bold mb-1">
-              <span>2. nekanita</span>
-              <span class="text-pink-300">31%</span>
-            </div>
-            <div class="h-3 rounded-full bg-white/10 overflow-hidden">
-              <div class="bar-fill h-full rounded-full bg-gradient-to-r from-pink-400 to-fuchsia-400" data-width="88%"></div>
-            </div>
-          </div>
-
-          <div>
-            <div class="flex justify-between text-xs font-bold mb-1">
-              <span>3. Nach</span>
-              <span class="text-cyan-300">19%</span>
-            </div>
-            <div class="h-3 rounded-full bg-white/10 overflow-hidden">
-              <div class="bar-fill h-full rounded-full bg-gradient-to-r from-cyan-400 to-sky-400" data-width="58%"></div>
-            </div>
-          </div>
-
-          <div>
-            <div class="flex justify-between text-xs font-bold mb-1">
-              <span>4. Saraa</span>
-              <span class="text-purple-300">7%</span>
-            </div>
-            <div class="h-3 rounded-full bg-white/10 overflow-hidden">
-              <div class="bar-fill h-full rounded-full bg-gradient-to-r from-purple-400 to-rose-400" data-width="28%"></div>
-            </div>
-          </div>
-
-          <div>
-            <div class="flex justify-between text-xs font-bold mb-1">
-              <span>5. Héctor</span>
-              <span class="text-yellow-300">5%</span>
-            </div>
-            <div class="h-3 rounded-full bg-white/10 overflow-hidden">
-              <div class="bar-fill h-full rounded-full bg-gradient-to-r from-yellow-400 to-amber-400" data-width="20%"></div>
-            </div>
-          </div>
-
-          <div>
-            <div class="flex justify-between text-xs font-bold mb-1">
-              <span>6. Hugo</span>
-              <span class="text-emerald-300">4%</span>
-            </div>
-            <div class="h-3 rounded-full bg-white/10 overflow-hidden">
-              <div class="bar-fill h-full rounded-full bg-gradient-to-r from-emerald-400 to-lime-300" data-width="16%"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-3.5 mt-2">
-          <p class="text-xs font-semibold text-white/90 leading-snug">
-            🎧 Mención de honor a los <span class="text-lime-300 font-bold">"podcasts" de Nekane</span>: audios de más de 20 segundos que nadie escucha al principio pero todos acaban respondiendo.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 4: NAVASS -->
-    <section class="slide bg-slide-3" data-slide="3">
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-orange-400 text-black">
-            Premio 01
-          </span>
-          <span class="text-3xl">📢</span>
-        </div>
-
-        <div>
-          <h2 class="font-display text-4xl font-extrabold text-white">Navass</h2>
-          <p class="text-sm font-bold text-orange-300 mt-1">
-            El Protagonista del Lore y del Comunicado Oficial
-          </p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4 space-y-2">
-          <p class="text-[11px] uppercase tracking-widest text-white/55 font-bold">Frases míticas</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-white/10">"COMUNICADO OFICIAL"</span>
-            <span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-white/10">"Resumen?"</span>
-            <span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-white/10">"Tócate el nabo"</span>
-            <span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-white/10">"En Vd"</span>
-            <span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-white/10">"Jopetas"</span>
-          </div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4 space-y-2">
-          <p class="text-[11px] uppercase tracking-widest text-orange-300 font-bold">Hits de la temporada</p>
-          <ul class="text-xs text-white/90 space-y-1.5 list-disc list-inside leading-snug">
-            <li>El inexplicable golpe con el coche girando.</li>
-            <li>El nuevo contrato en Decathlon.</li>
-            <li>Nochebuena invocando a <strong class="text-orange-300">Aitana</strong> en directo.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 5: NEKANITA -->
-    <section class="slide bg-slide-4" data-slide="4">
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-pink-400 text-black">
-            Premio 02
-          </span>
-          <span class="text-3xl">👑</span>
-        </div>
-
-        <div>
-          <h2 class="font-display text-4xl font-extrabold text-white">nekanita</h2>
-          <p class="text-sm font-bold text-pink-300 mt-1">
-            La Reina de los Podcasts y el Turno de Tarde
-          </p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4 space-y-2.5">
-          <p class="text-[11px] uppercase tracking-widest text-pink-300 font-bold">Crónica oficial 2026</p>
-          <ul class="text-xs text-white/90 space-y-2 leading-snug">
-            <li>🛍️ Superviviente de <strong class="text-white">Zara</strong> y del caos del <strong class="text-white">Black Friday</strong>.</li>
-            <li>🎰 Bendecida por la <strong class="text-pink-300">lotería de 100€</strong>.</li>
-            <li>⚖️ La trama inesperada del <strong class="text-white">juicio de Móstoles</strong>.</li>
-            <li>🤖 En guerra eterna contra el <strong class="text-pink-300">dictado de Siri</strong>.</li>
-          </ul>
-        </div>
-
-        <div class="glass-card rounded-2xl p-3.5 text-center">
-          <p class="text-xs italic text-white/80">
-            "Si no hay podcast de Nekane al salir del curro, no fue un día normal."
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 6: NACH -->
-    <section class="slide bg-slide-5" data-slide="5">
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-cyan-300 text-black">
-            Premio 03
-          </span>
-          <span class="text-3xl">🧘‍♂️</span>
-        </div>
-
-        <div>
-          <h2 class="font-display text-4xl font-extrabold text-white">Nach</h2>
-          <p class="text-sm font-bold text-cyan-300 mt-1">
-            El Administrador Zen y la Voz de la Razón
-          </p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4 space-y-2">
-          <p class="text-[11px] uppercase tracking-widest text-white/55 font-bold">Frases de supervivencia</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-3 py-1 rounded-xl text-xs font-bold bg-cyan-400/20 text-cyan-200 border border-cyan-300/30">"ya chill"</span>
-            <span class="px-3 py-1 rounded-xl text-xs font-bold bg-cyan-400/20 text-cyan-200 border border-cyan-300/30">"de peores se ha salido"</span>
-            <span class="px-3 py-1 rounded-xl text-xs font-bold bg-cyan-400/20 text-cyan-200 border border-cyan-300/30">"jaja"</span>
-          </div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4 space-y-2">
-          <p class="text-[11px] uppercase tracking-widest text-cyan-300 font-bold">Superpoderes</p>
-          <p class="text-xs text-white/90 leading-relaxed">
-            Encargado oficial de la <strong>logística</strong>, custodio del <strong>alcoholímetro</strong>, cobrador del <strong>Bizum</strong> y único admin con huevos para banear la palabra <strong>"Aitana"</strong> en Nochebuena.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 7: SARAA -->
-    <section class="slide bg-slide-6" data-slide="6">
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-purple-300 text-black">
-            Premio 04
-          </span>
-          <span class="text-3xl">👻</span>
-        </div>
-
-        <div>
-          <h2 class="font-display text-4xl font-extrabold text-white">Saraa</h2>
-          <p class="text-sm font-bold text-purple-300 mt-1">
-            La Integrante Fantasma (con Apariciones Estelares)
-          </p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4 space-y-2">
-          <p class="text-[11px] uppercase tracking-widest text-white/55 font-bold">Sus grandes éxitos</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-white/10">"está cerrado"</span>
-            <span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-white/10">"yo termino las uñas tarde"</span>
-            <span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-purple-400/25 text-purple-200 border border-purple-300/30">"he sacado un 8.33"</span>
-          </div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4">
-          <p class="text-[11px] uppercase tracking-widest text-rose-300 font-bold mb-1">Momento cumbre</p>
-          <p class="text-xs text-white/90 leading-relaxed">
-            Protagonista del legendario <strong class="text-purple-200">"Salida-Gate" del 17 de noviembre</strong>, demostrando que aparece poco pero siempre deja historia.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 8: HUGO & HÉCTOR -->
-    <section class="slide bg-slide-7" data-slide="7">
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-300 text-black">
-            Premio 05
-          </span>
-          <span class="text-3xl">🎯</span>
-        </div>
-
-        <h2 class="font-display text-3xl font-extrabold leading-tight">
-          Hugo <span class="text-white/40">&amp;</span> Héctor
-        </h2>
-
-        <div class="glass-card rounded-2xl p-4 space-y-1.5 border-l-4 border-l-emerald-400">
-          <p class="text-xs font-extrabold text-emerald-300 uppercase tracking-wide">
-            Hugo — El Francotirador de la Madrugada
-          </p>
-          <p class="text-xs text-white/85 leading-snug">
-            Frases clave: <strong>"Resumen"</strong> y <strong>"Navas conduces como un tuerto"</strong>. Defensor oficial del <strong>Chester</strong> en Nochevieja.
-          </p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4 space-y-1.5 border-l-4 border-l-yellow-400">
-          <p class="text-xs font-extrabold text-yellow-300 uppercase tracking-wide">
-            Héctor — El Trol Profesional
-          </p>
-          <p class="text-xs text-white/85 leading-snug">
-            Creador de joyas como <strong>"Real Senegalés de Madrid"</strong>, <strong>"Gibraltar es español"</strong> y el lema de la casa: <strong>"ME DA IGUAL"</strong>.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 9: TOP 5 MOMENTOS ICÓNICOS -->
-    <section class="slide bg-slide-8" data-slide="8">
-      <div class="space-y-3.5">
-        <span class="text-xs font-bold uppercase tracking-widest text-indigo-300">03 / Timeline 2026</span>
-        <h2 class="font-display text-3xl font-extrabold leading-tight">
-          Top 5 <span class="text-indigo-300">momentos</span> icónicos
-        </h2>
-
-        <div class="relative pl-5 border-l-2 border-white/20 space-y-3 pt-1">
-          <div class="relative">
-            <span class="w-2.5 h-2.5 rounded-full bg-indigo-400 absolute -left-[26px] top-1"></span>
-            <p class="text-[11px] font-bold text-indigo-300">12–13 septiembre</p>
-            <p class="text-xs text-white/90 font-semibold">Las 3 coladas en las casetas y dormir en la cama de Chispa.</p>
-          </div>
-          <div class="relative">
-            <span class="w-2.5 h-2.5 rounded-full bg-pink-400 absolute -left-[26px] top-1"></span>
-            <p class="text-[11px] font-bold text-pink-300">3 octubre</p>
-            <p class="text-xs text-white/90 font-semibold">El misterio del coche girando y el ojo turco.</p>
-          </div>
-          <div class="relative">
-            <span class="w-2.5 h-2.5 rounded-full bg-purple-400 absolute -left-[26px] top-1"></span>
-            <p class="text-[11px] font-bold text-purple-300">17–19 noviembre</p>
-            <p class="text-xs text-white/90 font-semibold">El "Salida-Gate" diplomático.</p>
-          </div>
-          <div class="relative">
-            <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 absolute -left-[26px] top-1"></span>
-            <p class="text-[11px] font-bold text-yellow-300">29 noviembre (29N)</p>
-            <p class="text-xs text-white/90 font-semibold">Jornada electoral y recuperar Gibraltar.</p>
-          </div>
-          <div class="relative">
-            <span class="w-2.5 h-2.5 rounded-full bg-lime-400 absolute -left-[26px] top-1"></span>
-            <p class="text-[11px] font-bold text-lime-300">24 diciembre</p>
-            <p class="text-xs text-white/90 font-semibold">Nochebuena en directo (Jowke vs Chester vs Sapphire).</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 10: DICCIONARIO DEL GRUPO -->
-    <section class="slide bg-slide-9" data-slide="9">
-      <div class="space-y-3.5">
-        <span class="text-xs font-bold uppercase tracking-widest text-cyan-300">04 / Diccionario</span>
-        <h2 class="font-display text-3xl font-extrabold leading-tight">
-          Hablando en <span class="text-lime-300">ME DA IGUAL</span>
-        </h2>
-
-        <div class="space-y-2.5 pt-1">
-          <div class="glass-card rounded-2xl p-3">
-            <p class="text-xs font-extrabold text-cyan-300">El niño</p>
-            <p class="text-[11px] text-white/80">Vuestro cuartel general oficial para quedar.</p>
-          </div>
-          <div class="glass-card rounded-2xl p-3">
-            <p class="text-xs font-extrabold text-pink-300">El podcast</p>
-            <p class="text-[11px] text-white/80">Cualquier audio que dure más de 20 segundos.</p>
-          </div>
-          <div class="glass-card rounded-2xl p-3">
-            <p class="text-xs font-extrabold text-orange-300">Resumen?</p>
-            <p class="text-[11px] text-white/80">Respuesta automática si escribes más de 4 líneas.</p>
-          </div>
-          <div class="glass-card rounded-2xl p-3">
-            <p class="text-xs font-extrabold text-purple-300">La Siri</p>
-            <p class="text-[11px] text-white/80">La enemiga ortográfica jurada de nekanita.</p>
-          </div>
-          <div class="glass-card rounded-2xl p-3">
-            <p class="text-xs font-extrabold text-lime-300">Laburar / En Vd</p>
-            <p class="text-[11px] text-white/80">Patrimonio lingüístico del grupo en 2026.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 11: CIERRE FESTIVO -->
-    <section class="slide bg-slide-10" data-slide="10">
-      <div class="flex flex-col items-center text-center gap-5">
-        <div class="text-5xl animate-float">🥂🎉</div>
-
-        <div>
-          <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-white/15 text-white border border-white/20">
-            Fin del Wrapped
-          </span>
-          <h2 class="font-display text-4xl font-extrabold leading-tight mt-4">
-            ¡Feliz Año Nuevo<br />
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-300 via-cyan-300 to-fuchsia-400">2027</span>,<br />
-            ME DA IGUAL!
-          </h2>
-        </div>
-
-        <p class="text-xs text-white/75 max-w-[260px] leading-relaxed">
-          Por más noches improvisadas, menos coches aparcados en el camino y audios eternos de Nekane.
+        <p>
+          El 31 de diciembre cerró el año queriendo salir a empalmar desde las 13:43 con la misma energía de septiembre.
         </p>
-
-        <button
-          type="button"
-          id="restartBtn"
-          class="relative z-40 mt-2 px-7 py-3.5 rounded-full bg-white text-black font-extrabold text-sm hover:bg-lime-300 active:scale-[0.98] transition shadow-xl"
-        >
-          ↺ Repetir Wrapped
-        </button>
+        <div class="roster-quote">"¿Resumen? 30 seg es mucho audio. Me ducho, me visto y vienen."</div>
       </div>
-    </section>
+    </article>
 
-    <!-- Controles inferiores discretos -->
-    <footer class="absolute bottom-0 left-0 right-0 z-30 px-5 pb-4 pt-3 flex items-center justify-between bg-gradient-to-t from-black/75 to-transparent">
-      <button
-        type="button"
-        id="prevBtn"
-        class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-white/90 border border-white/15 transition"
-      >
-        ← Anterior
-      </button>
-      <span id="counter" class="text-[11px] font-bold text-white/65 tracking-wider">1 / 11</span>
-      <button
-        type="button"
-        id="nextBtn"
-        class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-white/90 border border-white/15 transition"
-      >
-        Siguiente →
-      </button>
-    </footer>
+    <!-- NEKANITA -->
+    <article class="roster-item reveal">
+      <div class="roster-photo">
+        <div class="roster-fallback">NK<small>media/nekane.jpg</small></div>
+        <img src="media/nekane.jpg" alt="nekanita" onerror="this.remove()" />
+      </div>
+      <div class="roster-info">
+        <div class="roster-top">
+          <h3>nekanita</h3>
+          <span class="roster-num">02 / 06</span>
+        </div>
+        <div class="roster-role">Reina de los Podcasts · Zara Survivor · +100€ Lotería</div>
+        <p>
+          La más constante del grupo y cronista de los cambios de horario, el juicio de Móstoles, el drama de dejarse el Mango Loco en la nevera al llegar al parking y su guerra eterna contra el dictado de Siri.
+        </p>
+        <p>
+          El 29 de diciembre firmó su récord histórico: cuando Nach le pidió que dejase de mandar audios ("¿tanto cuesta escribir?"), contestó "sí, de hecho" y mandó tres seguidos.
+        </p>
+        <div class="roster-quote">"Si leéis el grupo y escucháis el audio sabríais lo que pasa."</div>
+      </div>
+    </article>
 
-  </main>
+    <!-- NACH -->
+    <article class="roster-item reveal">
+      <div class="roster-photo">
+        <div class="roster-fallback">NC<small>media/nach.jpg</small></div>
+        <img src="media/nach.jpg" alt="Nach" onerror="this.remove()" />
+      </div>
+      <div class="roster-info">
+        <div class="roster-top">
+          <h3>Nach</h3>
+          <span class="roster-num">03 / 06</span>
+        </div>
+        <div class="roster-role">Admin Zen · Logística · Alcoholímetro</div>
+        <p>
+          La voz templada cuando todo arde: lleva el alcoholímetro, gestiona coches, salda Bizums y banea la palabra "Aitana" en Nochebuena si hace falta para salvar la cena. Su humor seco y su "jaja" al final de cualquier frase sostienen la paz del grupo.
+        </p>
+        <p>
+          Se despide de 2026 acostándose a las 5 de la mañana el día 31 y pidiendo por favor que la gente escriba en vez de mandar audios.
+        </p>
+        <div class="roster-quote">"Queréis dejar de mandar audios coño. Tengo que vestirme, sacar a Chispa y salgo."</div>
+      </div>
+    </article>
+
+    <!-- SARAA -->
+    <article class="roster-item reveal">
+      <div class="roster-photo">
+        <div class="roster-fallback">SR<small>media/sara.jpg</small></div>
+        <img src="media/sara.jpg" alt="Saraa" onerror="this.remove()" />
+      </div>
+      <div class="roster-info">
+        <div class="roster-top">
+          <h3>Saraa</h3>
+          <span class="roster-num">04 / 06</span>
+        </div>
+        <div class="roster-role">La Integrante Fantasma · Precisión Quirúrgica</div>
+        <p>
+          Poco texto, cero fallos. Aparece en el momento exacto para soltar una verdad incontestable, un 8.33 en su presentación o recordar que en el Chester había diez personas mayores de 45. Protagonista del Salida-Gate de noviembre.
+        </p>
+        <p>
+          El 29 de diciembre dejó la frase de oro de la guerra de los descansos laborales y contó el regreso de la clienta que le dijo que su trabajo era una mierda.
+        </p>
+        <div class="roster-quote">"Yo no tengo ni un minuto de descanso. Contesto cuando las manos están en la lámpara."</div>
+      </div>
+    </article>
+
+    <!-- HUGO -->
+    <article class="roster-item reveal">
+      <div class="roster-photo">
+        <div class="roster-fallback">HG<small>media/hugo.jpg</small></div>
+        <img src="media/hugo.jpg" alt="Hugo" onerror="this.remove()" />
+      </div>
+      <div class="roster-info">
+        <div class="roster-top">
+          <h3>Hugo</h3>
+          <span class="roster-num">05 / 06</span>
+        </div>
+        <div class="roster-role">El Francotirador de la Madrugada</div>
+        <p>
+          Entra poco, dispara una frase al centro de la diana y desaparece. Suyas son las respuestas más limpias contra Navass ("conduces como un tuerto") y la defensa del plan de Calzada.
+        </p>
+        <p>
+          El 30 de diciembre se convirtió en el salvador oficial pasando el enlace de Enterticket para Nochevieja y el 31 sentenció sin piedad al Albero.
+        </p>
+        <div class="roster-quote">"El Albero es una mierda. Media hora para pedir una cerveza."</div>
+      </div>
+    </article>
+
+    <!-- HÉCTOR -->
+    <article class="roster-item reveal">
+      <div class="roster-photo">
+        <div class="roster-fallback">HC<small>media/hector.jpg</small></div>
+        <img src="media/hector.jpg" alt="Héctor" onerror="this.remove()" />
+      </div>
+      <div class="roster-info">
+        <div class="roster-top">
+          <h3>Héctor</h3>
+          <span class="roster-num">06 / 06</span>
+        </div>
+        <div class="roster-role">El Trol Profesional</div>
+        <p>
+          Rey absoluto de cortar cualquier debate serio en seco con una salida absurda: del "Real Senegalés de Madrid" a la operación de fimosis o retomar Gibraltar. Cierra el año durmiendo la siesta estratégica del 31 porque tiene turno de noche y "cansancio acumulado".
+        </p>
+        <div class="roster-quote">"No voy a ver al Real Senegalés de Madrid. Nose ma yi. ME DA IGUAL."</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- BLOQUE FEATURE: VOLVIENDO DE FIESTA (ESTILO MEDUSA 2026) -->
+  <section class="feature-moment" id="fiesta">
+    <div class="feature-bg">
+      <video src="media/navas_chispa.mp4" autoplay loop muted playsinline onerror="this.remove()"></video>
+    </div>
+    <div class="feature-grid reveal">
+      <div class="feature-media">
+        <strong style="color:#fff;">VIDEO / NAVAS &amp; CHISPA</strong>
+        <span>Añade tu vídeo en: media/navas_chispa.mp4</span>
+        <video src="media/navas_chispa.mp4" autoplay loop muted playsinline onerror="this.remove()"></video>
+      </div>
+      <div class="feature-text">
+        <span class="feature-date">12–13.09.26 · MOMENTO ESTELAR</span>
+        <h3>La noche de las 3 coladas y la cama de Chispa</h3>
+        <p>
+          Empezó con la promesa clásica del sábado por la tarde: "no me dejéis beber por dios". Acabó con Navass colándose en las casetas tres veces de tres formas distintas, rompiéndole la cadena al amigo de su primo y durmiendo en la cama del perro.
+        </p>
+        <p style="font-family:'Space Mono', monospace; font-size:12px; color:rgba(255,255,255,0.75);">
+          VEREDICTO: "No vuelvo a beber que lo sepáis." (Mentira)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTO 2: CRÓNICAS EN FORMATO "FECHAS" -->
+  <section class="section-band" id="cronicas">
+    <div class="bg-word">CRONICAS</div>
+    <div class="sec-head reveal">
+      <span class="mono">02 / ARCHIVO DEL GRUPO</span>
+      <h2>Los Momentos<br/>del Año</h2>
+    </div>
+
+    <div class="dates-list reveal">
+      <div class="date-row">
+        <div class="date-col">03.10<span>SUCESO</span></div>
+        <div class="row-body">
+          <h4>El misterio del coche girando</h4>
+          <p>A las siete de la mañana y con solo dos cubatas, Navass le dio a un coche aparcado "girando, a 15 por hora". Ni pitaron sensores ni frenó. La culpa oficial: haber quitado el ojo turco esa misma noche.</p>
+        </div>
+      </div>
+
+      <div class="date-row">
+        <div class="date-col">17.11<span>DRAMA</span></div>
+        <div class="row-body">
+          <h4>El "Salida-Gate"</h4>
+          <p>Sara abandona el grupo en silencio y durante 24 horas nadie lo nota hasta que pregunta Hugo. Nekane recuerda su salida de septiembre por los vistos y se arma la mayor cumbre diplomática del trimestre.</p>
+        </div>
+      </div>
+
+      <div class="date-row">
+        <div class="date-col">29.11<span>VOTOS</span></div>
+        <div class="row-body">
+          <h4>Jornada Electoral 29N</h4>
+          <p>De discutir sobre Vox, PP, PSOE, SALF y Falange a plantear la reconquista de Gibraltar. Remate final cuando Nekane descubre que piden bachillerato para mesa electoral: "llámame loca, pero creo que lo tengo".</p>
+        </div>
+      </div>
+
+      <div class="date-row">
+        <div class="date-col">24.12<span>CAOS</span></div>
+        <div class="row-body">
+          <h4>Nochebuena en vivo y en directo</h4>
+          <p>Encuesta empatada, discusión de horarios, Navass pidiendo por "Aitana" y "Mery", borrado masivo de mensajes por el admin y debate histórico entre Jowke, Sapphire y el Chester de Griñón.</p>
+        </div>
+      </div>
+
+      <div class="date-row">
+        <div class="date-col">29.12<span>CURRO</span></div>
+        <div class="row-body">
+          <h4>La Guerra de los Descansos y la Señora de las Uñas</h4>
+          <p>Navass con 15 minutos en 7h, Nekane con 20 y dejándose el Mango Loco en la nevera, y Saraa sin un minuto entre clientas mientras recuerda a la señora que la hizo llorar.</p>
+        </div>
+      </div>
+
+      <div class="date-row">
+        <div class="date-col">31.12<span>HOY</span></div>
+        <div class="row-body">
+          <h4>La Previa de Nochevieja</h4>
+          <p>Hugo pasa el link de Enterticket, Saraa avisa a las 05:31 que se queda en Cubas, Navass quiere empalmar desde la 13:43, Hugo sentencia al Albero y todos terminan diciendo lo mismo: me ducho y salgo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CINTA AZUL -->
+  <div class="marquee-wrap marquee-blue">
+    <div class="marquee-track">
+      1,199€ GASOLINA &nbsp;·&nbsp; +100€ LOTERÍA &nbsp;·&nbsp; 23,50€ BIZUM &nbsp;·&nbsp; RUTA 2-0 PAINTBALL &nbsp;·&nbsp; FABRIK 5-0 &nbsp;·&nbsp; NOCHEBUENA 4-3 &nbsp;·&nbsp; 1,199€ GASOLINA &nbsp;·&nbsp; +100€ LOTERÍA &nbsp;·&nbsp; 23,50€ BIZUM &nbsp;·&nbsp;
+    </div>
+  </div>
+
+  <!-- DATOS Y ENCUESTAS -->
+  <section class="section-band" id="datos">
+    <div class="bg-word">DATOS</div>
+    <div class="sec-head reveal">
+      <span class="mono">03 / CARTERA &amp; VOTACIONES</span>
+      <h2>Números de<br/>Supervivencia</h2>
+    </div>
+
+    <div class="dates-list reveal">
+      <div class="date-row">
+        <div class="date-col">1,199€<span>GAS</span></div>
+        <div class="row-body">
+          <h4>El precio de la gasolina en Tres Aguas</h4>
+          <p>Del 1,259€ al 1,199€ retransmitido en directo como si fuera la bolsa.</p>
+        </div>
+      </div>
+      <div class="date-row">
+        <div class="date-col">+100€<span>SUERTE</span></div>
+        <div class="row-body">
+          <h4>Lotería de Navidad de nekanita</h4>
+          <p>El premio oficial del grupo, devorado al instante por la factura de la luz.</p>
+        </div>
+      </div>
+      <div class="date-row">
+        <div class="date-col">2–0<span>POLL</span></div>
+        <div class="row-body">
+          <h4>Ruta vs. Paintball</h4>
+          <p>El paintball sacó cero votos por presupuesto. Ganó la ruta.</p>
+        </div>
+      </div>
+      <div class="date-row">
+        <div class="date-col">5–0<span>POLL</span></div>
+        <div class="row-body">
+          <h4>¿Fabrik?</h4>
+          <p>Unanimidad absoluta en la votación para acabar hablando de Calzada otra vez.</p>
+        </div>
+      </div>
+      <div class="date-row">
+        <div class="date-col">4–3<span>POLL</span></div>
+        <div class="row-body">
+          <h4>Nochebuena: Salir vs. Casa</h4>
+          <p>Resultado ajustado que terminó en el Chester de Griñón.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER AZUL ALVAMA -->
+  <footer class="blue-footer">
+    <h2>Feliz 2027,<br/>ME DA IGUAL</h2>
+    <p>Por otro año en El Niño, audios de 30 segundos, discusiones sobre horarios y llegar 45 minutos tarde a todos lados.</p>
+    <button class="footer-btn" id="confettiBtn">Tirar confeti</button>
+    <div class="legal-note">
+      ME DA IGUAL © 2026. ADVERTENCIA: Esta experiencia digital puede provocar ganas repentinas de pedir un resumen, mandar un podcast de 2 minutos o discutir si ir al Albero o a Patiño.
+    </div>
+  </footer>
 
   <script>
-    (function () {
-      const slides = Array.from(document.querySelectorAll('.slide'));
-      const progressContainer = document.getElementById('progressBars');
-      const counterEl = document.getElementById('counter');
-      const pauseBtn = document.getElementById('pauseBtn');
-      const prevBtn = document.getElementById('prevBtn');
-      const nextBtn = document.getElementById('nextBtn');
-      const tapPrev = document.getElementById('tapPrev');
-      const tapNext = document.getElementById('tapNext');
-      const startBtn = document.getElementById('startBtn');
-      const restartBtn = document.getElementById('restartBtn');
-
-      const total = slides.length;
-      const DURATION_MS = 6500; // Duración automática por slide (6.5 s)
-      let current = 0;
-      let isPaused = false;
-      let elapsed = 0;
-      let lastTime = performance.now();
-      let confettiFired = false;
-
-      // Crear barras de progreso superiores
-      const fills = slides.map(() => {
-        const track = document.createElement('div');
-        track.className = 'progress-track';
-        const fill = document.createElement('div');
-        fill.className = 'progress-fill';
-        track.appendChild(fill);
-        progressContainer.appendChild(track);
-        return fill;
-      });
-
-      function fireConfetti() {
-        if (typeof confetti !== 'function') return;
-        const colors = ['#a3e635', '#38bdf8', '#e879f9', '#fbbf24', '#ffffff'];
-        confetti({ particleCount: 75, spread: 70, origin: { y: 0.6 }, colors });
-        setTimeout(() => {
-          confetti({ particleCount: 45, angle: 60, spread: 55, origin: { x: 0 }, colors });
-          confetti({ particleCount: 45, angle: 120, spread: 55, origin: { x: 1 }, colors });
-        }, 320);
-      }
-
-      function animateBars(active) {
-        const bars = document.querySelectorAll('#rankingContainer .bar-fill');
-        bars.forEach((bar) => {
-          bar.style.width = active ? bar.dataset.width : '0%';
-        });
-      }
-
-      function updateView() {
-        slides.forEach((slide, idx) => {
-          slide.classList.toggle('active', idx === current);
-        });
-        fills.forEach((fill, idx) => {
-          if (idx < current) fill.style.width = '100%';
-          else if (idx > current) fill.style.width = '0%';
-          else fill.style.width = `${Math.min(100, (elapsed / DURATION_MS) * 100)}%`;
-        });
-        counterEl.textContent = `${current + 1} / ${total}`;
-        prevBtn.disabled = current === 0;
-        prevBtn.style.opacity = current === 0 ? '0.4' : '1';
-        nextBtn.textContent = current === total - 1 ? 'Repetir ↺' : 'Siguiente →';
-
-        animateBars(current === 2);
-
-        if (current === total - 1 && !confettiFired) {
-          confettiFired = true;
-          fireConfetti();
-        }
-        if (current !== total - 1) {
-          confettiFired = false;
-        }
-      }
-
-      function goTo(index) {
-        current = (index + total) % total;
-        elapsed = 0;
-        lastTime = performance.now();
-        updateView();
-      }
-
-      function next() {
-        if (current < total - 1) goTo(current + 1);
-        else goTo(0);
-      }
-
-      function prev() {
-        if (current > 0) goTo(current - 1);
-        else {
-          elapsed = 0;
-          updateView();
-        }
-      }
-
-      function togglePause() {
-        isPaused = !isPaused;
-        pauseBtn.textContent = isPaused ? 'Reanudar' : 'Pausa';
-        lastTime = performance.now();
-      }
-
-      // Bucle de progreso automático
-      function tick(now) {
-        const dt = now - lastTime;
-        lastTime = now;
-        if (!isPaused && current < total - 1) {
-          elapsed += dt;
-          if (elapsed >= DURATION_MS) {
-            next();
-          } else {
-            fills[current].style.width = `${Math.min(100, (elapsed / DURATION_MS) * 100)}%`;
-          }
-        }
-        requestAnimationFrame(tick);
-      }
-
-      // Eventos de navegación
-      startBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        goTo(1);
-      });
-      restartBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        goTo(0);
-      });
-      prevBtn.addEventListener('click', prev);
-      nextBtn.addEventListener('click', next);
-      tapPrev.addEventListener('click', prev);
-      tapNext.addEventListener('click', next);
-      pauseBtn.addEventListener('click', togglePause);
-
-      // Navegación por teclado
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight' || e.key === ' ') {
-          e.preventDefault();
-          next();
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          prev();
-        } else if (e.key.toLowerCase() === 'p') {
-          togglePause();
+    // Revelado suave al hacer scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
         }
       });
+    }, { threshold: 0.12 });
 
-      // Inicialización
-      updateView();
-      requestAnimationFrame(tick);
-    })();
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Confeti final
+    document.getElementById('confettiBtn').addEventListener('click', () => {
+      if (typeof confetti !== 'function') return;
+      confetti({
+        particleCount: 90,
+        spread: 85,
+        origin: { y: 0.72 },
+        colors: ['#ffffff', '#000000', '#0066ff', '#64d2ff']
+      });
+    });
   </script>
 </body>
 </html>
